@@ -40,10 +40,13 @@ Single 12 hour synthesis scan, dumping every 256 seconds, starting at a specifie
 
 **Concatenated measurement sets**  
 4 hour scan (8 half hour scans 1.5 hours apart)  
-`mkspsf --cfg ../config/makems.cfg ../config/mkat_antennas.enu --synthesis 4 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00 -o`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 4 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00`  
+![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_4.00hr-uv.png)
 
 2 hour scan (4 half hour scans 3 hours apart)  
-`mkspsf --cfg ../config/makems.cfg ../config/mkat_antennas.enu --synthesis 2 --dtime 3 --dt 256 --stime 2014/01/01/09:00 -o`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 2 --dtime 3 --dt 256 --stime 2014/01/01/09:00`  
+![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2.00hr-uv.png)
 
 15 minute scan (2 7.5 minute scans 6 hours apart)  
-`mkspsf --cfg ../config/makems.cfg ../config/mkat_antennas.enu --synthesis 0.25 --dtime 6 --dt 256 --stime 2014/01/01/09:00 -o` 
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 0.25 --dtime 6 --dt 256 --stime 2014/01/01/09:00` 
+![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_0.25hr-uv.png)
