@@ -1,6 +1,6 @@
 Simulation tools for the MeerKAT array
 * Array Layout for choosing subarray antennas
-* [PSF](https://github.com/ska-sa/mkatsim/wiki/Beam-Shape-Simulator) for simulating the beam shape of an antenna array
+* [mkspsf](https://github.com/ska-sa/mkatsim/wiki/Beam-Shape-Simulator) for simulating the beam shape of an antenna array
 * [LST2SAST]
 * [Separation & Elevation tools]
 * [Calibrators from catalogue]
