@@ -1,9 +1,17 @@
+To simulate psf using the casacore tools and wsclean process -- an empty measurement set with antenna positions and basic pointing directions must be given
+
 Simulates the beam shape of an array of MeerKAT antennas using
 * the same configuration information as [makems](https://github.com/ska-sa/makems/blob/master/doc/makems.pdf) to build a dummy measurement set and
 * [wsclean](https://sourceforge.net/p/wsclean/wiki/Home/) to simulate the observations  
 Reference: [WSClean: an implementation of a fast, generic wide-field imager for radio astronomy](https://arxiv.org/abs/1407.1943)
 
 Python implementation using [python-casacore](https://casacore.github.io/python-casacore/index.html#), which can be easily added for pip install from [Radio Astronomy Archive](https://launchpad.net/~radio-astro/+archive/ubuntu/main)
+
+## Required Input
+* The antenna positions provided are in ENU coordinates provided as config information
+* A default .cfg file that can be used as configuration information for makems
+
+## Basic Functionality
 
 Display available optional parameters:
 
