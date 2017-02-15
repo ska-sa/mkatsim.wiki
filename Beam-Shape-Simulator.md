@@ -15,8 +15,7 @@ Python implementation using [python-casacore](https://casacore.github.io/python-
 
 Display available optional parameters:
 
-ls
-
+```
 python mkatSimulator.py --cfg ../config/makems.cfg
 python mkatSimulator.py --cfg ../config/makems.cfg -h
 python mkatSimulator.py --cfg ../config/makems.cfg --ant mkat_ANTENNAS/
@@ -75,3 +74,4 @@ python mkatSimulator.py --cfg ../config/makems.cfg --enu ../config/mkat_antennas
 python mkatSimulator.py --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 12 --dt 256 --stime 2014/01/01/09:00
 python mkatSimulator.py --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 0.25 --dtime 6 --dt 256 --stime 2014/01/01/09:00
 python mkatSimulator.py --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 12 --dt 256 --stime 2014/01/01/09:00
+```
