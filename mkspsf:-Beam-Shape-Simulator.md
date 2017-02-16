@@ -7,6 +7,9 @@ Reference: [WSClean: an implementation of a fast, generic wide-field imager for 
 
 Python implementation using [python-casacore](https://casacore.github.io/python-casacore/index.html#), which can be easily added for pip install from [Radio Astronomy Archive](https://launchpad.net/~radio-astro/+archive/ubuntu/main)
 
+### ToDo
+ * Add imaging weights, example [insert_weights](https://github.com/ska-sa/katsdpresearch/tree/ar2-psf)
+
 ## Required Input
 * The antenna positions provided are in ENU coordinates provided as config information
 * A default .cfg file that can be used as configuration information for makems
