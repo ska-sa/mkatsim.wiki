@@ -9,7 +9,7 @@ Reference: [WSClean: an implementation of a fast, generic wide-field imager for 
  * Add imaging weights, example [insert_weights](https://github.com/ska-sa/katsdpresearch/tree/ar2-psf)
 
 ## Required Input
-* The antenna positions provided are in ENU coordinates provided as config information
+* The antenna positions provided are in ENU or ITRF coordinates provided as config information
 * A default .cfg file that can be used as configuration information for makems
 
 ## Example Usage  
