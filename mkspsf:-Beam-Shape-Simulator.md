@@ -10,7 +10,25 @@ Reference: [WSClean: an implementation of a fast, generic wide-field imager for 
 
 ## Required Input
 * The antenna positions provided are in ENU or ITRF coordinates provided as config information
-* A default .cfg file that can be used as configuration information for makems
+* A default makems.cfg file that can be used as configuration information for `makems`   
+```
+> cat makems.cfg
+AntennaTableName=ANTENNAS
+StartTime=2014/01/01/15:00
+StepTime=86400.
+NTimes=300
+StartFreq=856.0e+06
+StepFreq=1671872.0
+NFrequencies=512
+NBands=1
+Declination=-60:00:00
+RightAscension=00:00:00
+MSName=makems.MS
+MSDesPath=.
+NParts=1
+WriteImagingColumns=True
+WriteAutoCorr=True
+```
 
 ## Example Usage  
 
