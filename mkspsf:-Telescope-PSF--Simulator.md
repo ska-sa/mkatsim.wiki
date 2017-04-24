@@ -34,6 +34,78 @@ WriteAutoCorr=True
 
 Display available optional parameters:  
 `mkspsf --help`
+```
+> mkspsf --help
+Usage: mkspsf [options] --cfg <makems.cfg> <ant_pos_file>
+
+Options:
+  --version                                show program's version number and exit
+  -h, --help                               show this help message and exit
+  --cfg=CFG                                Config file for makems
+
+  Telescope Geographic Coordinates:
+    --array=ARRAY                          Name of telescope / array (default array='mkat')
+    --lat=LAT                              Latitude (default MeerKAT lat='-30:42:47.4')
+    --lon=LON                              Longitude (default MeerKAT lon='21:26:38.0')
+    --alt=ALT                              Altitude (default MeerKAT alt='1060.0')
+
+  Coordinate Classification:
+    --enu                                  Antenna position file giving ENU coordinates using format: E N U dish_diam
+                                           station mount  Default if not specified is ITRF coordinates using format: X Y
+                                           Z diameter station mount
+
+  Output Options:
+    -o, --output                           Save graphs to PNG format
+    -v, --verbose                          Display results and all graphs
+    --debug                                Display additional debug results
+
+  MAKEMS Simulation Options:
+    --ant=TBLNAME                          Antenna table name, else ANTENNA table will be generated
+    --ms=MSNAME                            Name of the measurement set to create
+    --stime=STIME                          Observation start time YYYY/MM/DD/hh:mm:ss.
+    --synthesis=SYNTHESIS                  Total synthesis / integration time in seconds (default snapshot of 5
+                                           minutes).
+    --dt=DT                                Accumulation time given as nr seconds per dump (default rate 4 seconds per
+                                           dump)
+    --dtime=DTIME                          Regular separation of simulated integration series (default is a scan every
+                                           12 hours.)
+    --dec=DECLINATION                      J2000 declination for simulation default -60d00m00.0s
+    --ra=RIGHTASCENSION                    J2000 right ascension for simulation default 00h00m00.0s
+    --nparts=NPARTS                        Nr of parts into which the measurement set is to be split
+    --nbands=NBANDS                        Nr of subbands to use, default=1 and max=4.
+    --nfreqs=NFREQS                        Total number of frequencies
+    --sfreq=SFREQ                          Comma separated list of length NBands with start frequency per band
+    --stepfreq=STEPFREQ                    Comma separated list of length NBands with step frequency per band
+
+  WSCLEAN Simulation Options:
+    --weight=WEIGHT                        Weightmode can be: natural, uniform, briggs (default=uniform).  When using
+                                           Briggs' weighting, add the robustness parameter
+    --robust=ROBUST                        Robustness parameter for briggs weighting (-1 <= x <= 1)
+    --superweight=SUPERWEIGHT              Increase the weight gridding box size, similar to Casa's superuniform
+                                           weighting scheme (default 1.0). The factor can be rational and can be less
+                                           than one for subpixel weighting.
+    --taper-gaussian=TAPER_GAUSSIAN        Taper the weights with a Gaussian function ('--taper-gaussian <beamsize>').
+                                           This will reduce the contribution of long baselines. The beamsize is by
+                                           default in asec, but a unit can be specified ('2amin').
+    --taper-tukey=TAPER_TUKEY              Taper the outer weights with a Tukey transition ('--taper-tukey <lambda>').
+                                           Lambda specifies the size of the transition; use in combination with option
+                                           'maxuv-l'.
+    --taper-inner-tukey=TAPER_INNER_TUKEY  Taper the weights with a Tukey transition ('--taper-inner-tukey <lambda>').
+                                           Lambda specifies the size of the transition; use in combination with option
+                                           'minuv-l'.
+    --taper-edge=TAPER_EDGE                Taper the weights with a rectangle, to keep a space of lambda between the
+                                           edge and gridded visibilities.
+    --taper-edge-tukey=TAPER_EDGE_TUKEY    Taper the edge weights with a Tukey window ('--taper-edge-tukey <lambda>').
+                                           Lambda is the size of the Tukey transition. When option 'taper-edge' is also
+                                           specified, the Tukey transition starts inside the inner rectangle.
+    --maxuv-l=MAXUV_L                      Set the min/max uv distance in lambda (--maxuv-l <lambda>).
+    --minuv-l=MINUV_L                      Set the min/max uv distance in lambda (--minuv-l <lambda>).
+    --make-psf-only                        Only make the psf, no images are made.
+
+  PSF slice:
+    --beamwidth=BEAMWIDTH                  Beamwidth in arcseconds
+    --crop                                 Crop the PSF to size
+```
 
 **Snap shot image using default setting**  
 `mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu`  
