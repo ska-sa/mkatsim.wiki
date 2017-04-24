@@ -109,7 +109,8 @@ Options:
 **Snap shot image using default setting**  
 `mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --stime 2017/02/15/19:19:00`  
 MeerKAT antenna positions are provided in ENU coordinates and require the `--enu` flag  
-Since the PSF will rotate with hour angle, `--stime` can be specified to get the shape at some user selected time, else the PSF at local time will be generated
+Since the PSF will rotate with hour angle, `--stime` can be specified to get the shape at some user selected time, else the PSF at local time will be generated  
+Very narrow beam with the longest baselines, so the PSF output image is cropped, `--crop`, for better display   
 * A CASA ANTENNA table will be generated from the antenna positions provided in the .enu config file
 * A CASA measurement set will be simulated using default configuration
 * PSF will be simulated and FITS image created  
