@@ -14,15 +14,15 @@ Reference: [WSClean: an implementation of a fast, generic wide-field imager for 
 ```
 > cat makems.cfg
 AntennaTableName=ANTENNAS
-StartTime=2014/01/01/15:00
-StepTime=86400.
 NTimes=300
+StepTime=86400.
 StartFreq=856.0e+06
 StepFreq=1671872.0
 NFrequencies=512
 NBands=1
-Declination=-60:00:00
-RightAscension=00:00:00
+Declination=-60d00m00.0s
+RightAscension=00h00m00.0s
+StartTime=2014/01/01/15:00
 MSName=makems.MS
 MSDesPath=.
 NParts=1
