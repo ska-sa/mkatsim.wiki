@@ -79,7 +79,7 @@ Options:
   WSCLEAN Simulation Options:
     --weight=WEIGHT                        Weightmode can be: natural, uniform, briggs (default=uniform).  When using
                                            Briggs' weighting, add the robustness parameter
-    --robust=ROBUST                        Robustness parameter for briggs weighting (-1 <= x <= 1)
+    --robust=ROBUST                        Robustness parameter for briggs weighting (-2 <= x <= 2)
     --superweight=SUPERWEIGHT              Increase the weight gridding box size, similar to Casa's superuniform
                                            weighting scheme (default 1.0). The factor can be rational and can be less
                                            than one for subpixel weighting.
@@ -107,7 +107,7 @@ Options:
 ```
 
 **Snap shot image using default setting**  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --stime 2017/02/15/19:19:00`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --stime 2017/02/15/19:19:00 --crop`  
 MeerKAT antenna positions are provided in ENU coordinates and require the `--enu` flag  
 Since the PSF will rotate with hour angle, `--stime` can be specified to get the shape at some user selected time, else the PSF at local time will be generated  
 Very narrow beam with the longest baselines, so the PSF output image is cropped, `--crop`, for better display   
@@ -119,11 +119,19 @@ Very narrow beam with the longest baselines, so the PSF output image is cropped,
 ![uv](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2017-02-15-19:19-uv.png)
 
 **Snap shot image at a range of declinations, using a pre-existing ANTENNA table**  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --ant mkat_ANTENNA/ --dec '-90,-60,-30,10,30'`  
+`mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec -90d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust -0.5 --synthesis 180 --dt 256`   
 ![declination -90 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-90deg_2017-02-15-19:25.ms_p0-psf-slice.png)  
+
+`mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec -60d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust 0.0`  
 ![declination -60 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2017-02-15-19:25.ms_p0-psf-slice.png)  
+
+`mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec -30d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust -0.5`  
 ![declination -30 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-30deg_2017-02-15-19:25.ms_p0-psf-slice.png)  
+
+`mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec 10d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust -0.5`   
 ![declination 10 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_10deg_2017-02-15-19:25.ms_p0-psf-slice.png)  
+
+`mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec 30d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust -0.5`   
 ![declination 30 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_30deg_2017-02-15-19:25.ms_p0-psf-slice.png)
 
 **Additional variations**  
