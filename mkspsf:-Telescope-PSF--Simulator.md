@@ -5,9 +5,6 @@ Simulates the beam shape of an array of MeerKAT antennas using
 * [wsclean](https://sourceforge.net/p/wsclean/wiki/Home/) to simulate the observations  
 Reference: [WSClean: an implementation of a fast, generic wide-field imager for radio astronomy](https://arxiv.org/abs/1407.1943)
 
-### ToDo
- * Add imaging weights, example [insert_weights](https://github.com/ska-sa/katsdpresearch/tree/ar2-psf)
-
 ## Required Input
 * The antenna positions provided are in ENU or ITRF coordinates provided as config information
 * A default makems.cfg file that can be used as configuration information for `makems`   
