@@ -9,7 +9,7 @@ Antenna locations on EARTH grid using astropy coordinates
 ![mkat_ArrayLayout.png](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_ArrayLayout.png)
 ## Standard pre-defined subarrays
 Display a list of all pre-defined subarrays  
-`mksarray config/mkat_antennas.enu --enu --sub ?` 
+`mksarray ../config/mkat_antennas.enu --enu --sub ?` 
 ```
 Known subarray configurations:
 	ar1, ar2, mkatcore, mkat
