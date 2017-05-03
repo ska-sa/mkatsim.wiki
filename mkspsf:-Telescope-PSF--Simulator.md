@@ -1,9 +1,12 @@
-To simulate PSF using the `casacore` tools and `wsclean` process -- an empty measurement set with antenna positions and basic pointing directions must be given
-
-Simulates the beam shape of an array of MeerKAT antennas using
-* the same configuration information as [makems](https://github.com/ska-sa/makems/blob/master/doc/makems.pdf) to build a dummy measurement set and
+Python package to simulate the PSF for an antenna array using the `casacore` tools, `makems` and `wsclean`:
+* if a configuration file with antenna positions are provided, a CASA antenna table is created, 
+* to build a dummy measurement set, the configuration information is given to [makems](https://github.com/ska-sa/makems/blob/master/doc/makems.pdf)  followed by
 * [wsclean](https://sourceforge.net/p/wsclean/wiki/Home/) to simulate the observations  
 Reference: [WSClean: an implementation of a fast, generic wide-field imager for radio astronomy](https://arxiv.org/abs/1407.1943)
+
+The tool required antenna positions and a basic pointing direction. Antenna positions can either be in the form of a config file, or a CASA antenna table. MeerKAT antenna positions are assumed by default.
+
+Output will always be to the current working directory.
 
 ## Required Input
 * The antenna positions provided are in ENU or ITRF coordinates provided as config information
@@ -106,6 +109,9 @@ Options:
 ```
 
 ## Snap shot PSF models   
+**Basic usage to generate antenna table**
+`mkspsf  ../config/mkat_antennas.enu --enu --table`
+
 **Snap shot image using default setting**  
 `mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --stime 2017/02/15/19:19:00 --crop`  
 MeerKAT antenna positions are provided in ENU coordinates and require the `--enu` flag  
