@@ -233,5 +233,5 @@ Save antenna locations to config file for reuse
 ```
 make clobber
 mksarray --enu ../config/mkat_antennas.enu --ant 'm001,m006,m010,m014,m021,m025,m031,m034' -s -o -v
-mv subarray.itrf mkat_8ant_subarray.itrf
+mv subarray.itrf ../config/mkat_8ant_subarray.itrf
 ```
