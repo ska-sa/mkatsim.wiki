@@ -27,7 +27,7 @@ WriteImagingColumns=True
 WriteAutoCorr=True
 ```
 
-## Example Usage  
+## Usage  
 
 Display available optional parameters:  
 ```
@@ -38,6 +38,8 @@ Options:
   --version                                show program's version number and exit
   -h, --help                               show this help message and exit
   --cfg=CFG                                Config file for makems
+  --table                                  Create a CASA antenna table
+  --ant_list=ANT_LIST                      Comma separated list of antenna names
 
   Telescope Geographic Coordinates:
     --array=ARRAY                          Name of telescope / array (default array='mkat')
@@ -103,12 +105,13 @@ Options:
     --crop                                 Crop the PSF to size
 ```
 
+## Snap shot PSF models   
 **Snap shot image using default setting**  
 `mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --stime 2017/02/15/19:19:00 --crop`  
 MeerKAT antenna positions are provided in ENU coordinates and require the `--enu` flag  
 Since the PSF will rotate with hour angle, `--stime` can be specified to get the shape at some user selected time, else the PSF at local time will be generated  
 Very narrow beam with the longest baselines, so the PSF output image is cropped, `--crop`, for better display   
-* A CASA ANTENNA table will be generated from the antenna positions provided in the .enu config file
+* A CASA ANTENNA table will be generated from the antenna positions provided in the ENU format config file
 * A CASA measurement set will be simulated using default configuration
 * PSF will be simulated and FITS image created  
 ![psf](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2017-02-15-19:19.ms_p0-psf.png)  
@@ -131,19 +134,24 @@ Very narrow beam with the longest baselines, so the PSF output image is cropped,
 `mkspsf --cfg ../config/makems.cfg --ant mkat_ANTENNA/ --dec 30d00m00s --stime 2017/02/15/19:25:00 --crop --weight briggs --robust -0.5`   
 ![declination 30 deg](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_30deg_2017-02-15-19:25.ms_p0-psf-slice.png)
 
-**Additional variations**  
+## Longer integration time models   
+**Single long integration**  
 Single 12 hour synthesis scan, dumping every 256 seconds, starting at a specified date, pointing at declination -30 degrees  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 12 --dt 256 --dec -30d00m00s --stime 2017/01/01/09:00:00`
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 43200 --dt 256 --dec -30d00m00s --stime 2017/01/01/09:00:00`
 
 **Concatenated measurement sets**  
 4 hour scan (8 half hour scans 1.5 hours apart)  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 4 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00:00`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 14400 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00:00 --crop`   
 ![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_4.00hr-uv.png)
 
 2 hour scan (4 half hour scans 3 hours apart)  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 2 --dtime 3 --dt 256 --stime 2014/01/01/09:00:00`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 7200 --dtime 3 --dt 256 --stime 2014/01/01/09:00:00 --crop`  
 ![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2.00hr-uv.png)
 
 15 minute scan (2 7.5 minute scans 6 hours apart)  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 0.25 --dtime 6 --dt 256 --stime 2014/01/01/09:00` 
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 900 --dtime 6 --dt 256 --stime 2014/01/01/09:00:00 --crop` 
 ![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_0.25hr-uv.png)
+
+## Example 
+Generate a custom antenna table (`mkat_ANTENNA`) for selected antennas in working directory   
+`mkspsf  ../config/mkat_antennas.enu --enu --table --ant_list='m001,m006,m010,m014,m021,m025,m031,m034'`
