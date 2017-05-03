@@ -136,15 +136,15 @@ Very narrow beam with the longest baselines, so the PSF output image is cropped,
 
 **Additional variations**  
 Single 12 hour synthesis scan, dumping every 256 seconds, starting at a specified date, pointing at declination -30 degrees  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 12 --dt 256 --dec -30 --stime 2017/01/01/09:00`
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 12 --dt 256 --dec -30d00m00s --stime 2017/01/01/09:00:00`
 
 **Concatenated measurement sets**  
 4 hour scan (8 half hour scans 1.5 hours apart)  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 4 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 4 --dtime 1.5 --dt 256 --stime 2014/01/01/09:00:00`  
 ![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_4.00hr-uv.png)
 
 2 hour scan (4 half hour scans 3 hours apart)  
-`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 2 --dtime 3 --dt 256 --stime 2014/01/01/09:00`  
+`mkspsf --cfg ../config/makems.cfg --enu ../config/mkat_antennas.enu --synthesis 2 --dtime 3 --dt 256 --stime 2014/01/01/09:00:00`  
 ![](https://github.com/ska-sa/mkatsim/blob/master/docs/mkat_-60deg_2.00hr-uv.png)
 
 15 minute scan (2 7.5 minute scans 6 hours apart)  
