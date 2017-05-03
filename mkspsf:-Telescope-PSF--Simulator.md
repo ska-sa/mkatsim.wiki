@@ -109,7 +109,7 @@ Options:
 ```
 
 ## Snap shot PSF models   
-**Basic usage to generate antenna table**
+**Basic usage to generate antenna table**   
 `mkspsf  ../config/mkat_antennas.enu --enu --table`
 
 **Snap shot image using default setting**  
